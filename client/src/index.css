@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f4f6f9;
+    color: #212529;
+    font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+.font-code-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Enterprise Inputs & Cards matching DESIGN.md */
+@layer components {
+  .input-enterprise {
+    @apply w-full bg-surface-white border border-border-neutral rounded px-3 py-1.5 text-sm text-text-primary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition;
+  }
+
+  .card-enterprise {
+    @apply bg-surface-white border border-border-neutral rounded shadow-[0_1px_3px_rgba(0,0,0,0.08)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-stat-blue text-white font-semibold text-sm px-3.5 py-1.5 rounded shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-success {
+    @apply inline-flex items-center justify-center gap-1.5 bg-stat-green hover:bg-tertiary text-white font-semibold text-sm px-3.5 py-1.5 rounded shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 bg-stat-red hover:bg-error text-white font-semibold text-sm px-3.5 py-1.5 rounded shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 bg-surface-white hover:bg-surface-container-low text-text-primary border border-border-neutral font-semibold text-sm px-3.5 py-1.5 rounded transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-1.5 bg-header-teal hover:bg-sidebar-dark text-white font-semibold text-sm px-3.5 py-1.5 rounded shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+}
+
+/* Portal container for receipt printing (hidden on screen) */
+.print-receipt-portal {
+  display: none;
+}
+
+/* ==================== PRINT STYLES (Receipts 58mm/80mm/A4/A5 & Reports PDF) ==================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body.printing-receipt > *:not(.print-receipt-portal) {
+    display: none !important;
+  }
+
+  body.printing-receipt .print-receipt-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.printing-receipt #printable-receipt-root {
+    position: static !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  body.printing-receipt.receipt-58mm #printable-receipt-root {
+    width: 58mm !important;
+    font-size: 10px !important;
+  }
+
+  body.printing-receipt.receipt-80mm #printable-receipt-root {
+    width: 80mm !important;
+    font-size: 11px !important;
+  }
+
+  body.printing-receipt.receipt-A4 #printable-receipt-root,
+  body.printing-receipt.receipt-A5 #printable-receipt-root {
+    width: 100% !important;
+    max-width: 190mm !important;
+    font-size: 12px !important;
+    padding: 10mm !important;
+  }
+
+  .print-only-header {
+    display: block !important;
+  }
+
+  main {
+    padding-left: 0 !important;
+    padding-top: 0 !important;
+  }
+}
